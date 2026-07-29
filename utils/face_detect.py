@@ -27,8 +27,15 @@ class FaceDetector:
             logger.warning(f"MediaPipe initialization warning: {e}. Fallback enabled.")
 
         # Load OpenCV Haar Cascade as fallback
-        cascade_path = cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
-        self.haar_cascade = cv2.CascadeClassifier(cascade_path)
+        self.haar_cascade = None
+        try:
+            cascade_path = os.path.join(getattr(cv2, 'data', None).haarcascades, 'haarcascade_frontalface_default.xml') if hasattr(cv2, 'data') else ''
+            if cascade_path and os.path.exists(cascade_path):
+                cascade = cv2.CascadeClassifier(cascade_path)
+                if not cascade.empty():
+                    self.haar_cascade = cascade
+        except Exception as e:
+            logger.warning(f"Haar cascade load warning: {e}")
 
     def process_frame(self, frame_path, output_crop_path):
         """
@@ -56,7 +63,7 @@ class FaceDetector:
             rgb_img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
             results = self.mp_face_detection.process(rgb_img)
 
-            if results.detections:
+            if results and results.detections:
                 detection = max(results.detections, key=lambda d: d.score[0])
                 bbox_relative = detection.location_data.relative_bounding_box
                 
@@ -67,7 +74,7 @@ class FaceDetector:
                 bbox = (xmin, ymin, box_w, box_h)
 
         # 2. Fallback to Haar Cascade if MediaPipe found no face
-        if bbox is None:
+        if bbox is None and self.haar_cascade is not None and not self.haar_cascade.empty():
             gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             faces = self.haar_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(30, 30))
             if len(faces) > 0:
