@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Video - Multi-Modal Deepfake Authenticator{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Hero Banner Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-white mb-3 font-heading">Multi-Modal Media Preprocessing Engine</h1>
+        <p class="lead text-secondary mx-auto" style="max-width: 700px;">
+            Upload video content to execute spatial frame sampling, MediaPipe facial ROI localization, MoviePy audio demuxing, and Librosa acoustic MFCC extraction.
+        </p>
+    </div>
+
+    <!-- Drag and Drop Upload Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card glass-card border-0 shadow-lg p-4">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="drop-zone p-5 text-center rounded-3 border-2 border-dashed position-relative" id="dropZone">
+                        <input type="file" name="video_file" id="videoInput" accept=".mp4,.avi,.mov,.mkv" class="position-absolute top-0 start-0 w-100 h-100 opacity-0 cursor-pointer">
+                        
+                        <div class="drop-zone-content">
+                            <div class="icon-circle mb-3 mx-auto bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fa-solid fa-cloud-arrow-up fs-1"></i>
+                            </div>
+                            <h4 class="fw-semibold text-white mb-2">Drag & Drop Video Here</h4>
+                            <p class="text-secondary small mb-3">or click to browse from your device</p>
+                            <span class="badge bg-dark-subtle text-secondary border border-secondary-subtle px-3 py-2">
+                                Supported: MP4, AVI, MOV, MKV (Max 100 MB)
+                            </span>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Selected File Details & Progress -->
+                <div id="fileInfoSection" class="mt-4 d-none">
+                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-body-tertiary border border-secondary-subtle mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-file-video text-primary fs-3"></i>
+                            <div>
+                                <h6 class="mb-0 text-white fw-medium" id="fileName">video_sample.mp4</h6>
+                                <span class="text-muted small" id="fileSize">0 MB</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary px-4 fw-semibold" id="startProcessBtn">
+                            <i class="fa-solid fa-gears me-1"></i> Run Phase 1 Preprocessing
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar Component -->
+                    <div id="progressContainer" class="d-none mt-3">
+                        <div class="d-flex justify-content-between small text-secondary mb-1">
+                            <span id="progressStatus">Executing Preprocessing Pipeline...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress progress-dark" style="height: 10px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" id="progressBar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Toast Container -->
+                <div id="errorAlert" class="alert alert-danger d-none mt-3 mb-0" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i> <span id="errorMessage">An error occurred.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 Feature Architecture Cards -->
+    <div class="row g-4 mt-5">
+        <div class="col-md-4">
+            <div class="card glass-card h-100 border-0 p-4">
+                <div class="text-primary mb-3"><i class="fa-solid fa-film fs-2"></i></div>
+                <h5 class="fw-semibold text-white">1. Frame Sampling</h5>
+                <p class="text-secondary small mb-0">OpenCV reads raw video streams and extracts frame sequences at configurable sampling rates (5 FPS default).</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card glass-card h-100 border-0 p-4">
+                <div class="text-primary mb-3"><i class="fa-solid fa-user-gear fs-2"></i></div>
+                <h5 class="fw-semibold text-white">2. Facial ROI Crop</h5>
+                <p class="text-secondary small mb-0">MediaPipe BlazeFace localizes facial boundaries, applies 15% padding, and resizes crops to 224x224 RGB.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card glass-card h-100 border-0 p-4">
+                <div class="text-primary mb-3"><i class="fa-solid fa-wave-square fs-2"></i></div>
+                <h5 class="fw-semibold text-white">3. Acoustic MFCCs</h5>
+                <p class="text-secondary small mb-0">MoviePy demuxes audio to 16kHz WAV, and Librosa generates 20-dimensional MFCC and Spectrogram matrices.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
