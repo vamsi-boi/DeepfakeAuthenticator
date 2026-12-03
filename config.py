@@ -2,7 +2,7 @@ import os
 
 class Config:
     """Central configuration for Deepfake Authenticator application."""
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'deepfake_authenticator_secret_key_2026')
+    SECRET_KEY = os.environ.get('SECRET_KEY') or os.urandom(32).hex()
     BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
     # Media Storage Paths

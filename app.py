@@ -140,4 +140,4 @@ def serve_frame(session_id, filename):
 
 if __name__ == '__main__':
     logger.info("Starting Multi-Modal Deepfake Authenticator (Phase 1 Dev Server)...")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=os.environ.get('FLASK_DEBUG', '0') == '1')

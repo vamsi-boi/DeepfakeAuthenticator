@@ -64,14 +64,18 @@ DeepfakeAuthenticator/
 
 ### 2. Virtual Environment Setup
 ```bash
-# Navigate to project directory
-cd C:\Users\nani\.gemini\antigravity\scratch\DeepfakeAuthenticator
+# Clone the repository
+git clone https://github.com/vamsi-boi/DeepfakeAuthenticator.git
+cd DeepfakeAuthenticator
 
 # Create virtual environment
 python -m venv venv
 
-# Activate virtual environment (Windows PowerShell)
+# Activate virtual environment
+# Windows PowerShell:
 .\venv\Scripts\Activate.ps1
+# Linux / macOS:
+source venv/bin/activate
 
 # Upgrade pip & install dependencies
 pip install --upgrade pip
