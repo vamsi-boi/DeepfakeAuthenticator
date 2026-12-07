@@ -87,3 +87,9 @@ pip install -r requirements.txt
 python app.py
 ```
 Open your browser and navigate to `http://localhost:5000` to interact with the Phase 1 upload and preprocessing dashboard.
+
+
+## 👥 Contributors
+
+- [Vamsi Krishna Patnaik](https://github.com/vamsi-boi)
+- Srusti Padhy
